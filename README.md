@@ -1,12 +1,29 @@
 # opencode-skills
 
-My OpenCode skills and agents.
+My OpenCode skills, agents, and Ponytail setup.
 
 ## Layout
 
 - `skills/` holds every skill folder from `~/.config/opencode/skills`.
 - `agents/` holds `poteto-agent.md` and `comment-sicko.md`.
 
-## Install
+## Agent setup
 
-Copy `skills/*` into `~/.config/opencode/skills/` and `agents/*` into `~/.config/opencode/agents/`.
+Do these steps in order on a new machine.
+
+1. Copy `skills/*` into `~/.config/opencode/skills/`.
+2. Copy `agents/*` into `~/.config/opencode/agents/`.
+3. Install Ponytail.
+   - Run `opencode plugin add @dietrichgebert/ponytail`.
+   - Or add `"plugins": ["@dietrichgebert/ponytail"]` to `~/.config/opencode/opencode.json`.
+4. Optional. Set the default Ponytail level in `~/.config/ponytail/config.json`:
+   ```json
+   { "defaultMode": "full" }
+   ```
+   The levels are `lite`, `full`, `ultra`, and `off`. The default is `full`.
+5. Restart OpenCode or reload the plugin.
+6. Verify. Run `/ponytail` in a session. The reply names the active level.
+
+Ponytail injects its ruleset every turn and adds `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help`. It is distributed from `DietrichGebert/ponytail` on GitHub and `@dietrichgebert/ponytail` on npm.
+
+Full install options: https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#opencode
