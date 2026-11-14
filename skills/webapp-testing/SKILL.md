@@ -34,18 +34,18 @@ User task → Is it static HTML?
 
 ## Example: Using with_server.py
 
-To start a server, run `--help` first, then use the helper:
+To start a server, run `--help` first, then use the helper. Prefer `bun run dev`. Use `npm run dev` when the project requires Node or Bun is not installed.
 
 **Single server:**
 ```bash
-python scripts/with_server.py --server "npm run dev" --port 5173 -- python your_automation.py
+python scripts/with_server.py --server "bun run dev" --port 5173 -- python your_automation.py
 ```
 
 **Multiple servers (e.g., backend + frontend):**
 ```bash
 python scripts/with_server.py \
   --server "cd backend && python server.py" --port 3000 \
-  --server "cd frontend && npm run dev" --port 5173 \
+  --server "cd frontend && bun run dev" --port 5173 \
   -- python your_automation.py
 ```
 

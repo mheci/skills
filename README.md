@@ -27,3 +27,7 @@ Do these steps in order on a new machine.
 Ponytail injects its ruleset every turn and adds `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help`. It is distributed from `DietrichGebert/ponytail` on GitHub and `@dietrichgebert/ponytail` on npm.
 
 Full install options: https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#opencode
+
+## Checks
+
+Prefer `bun` over `node`, `npm`, and `npx` for tests, builds, linters, and bundled scripts. Use `bun <script>`, `bun test`, `bun run <task>`, and `bunx <package>`. Fall back to `node`, `npm`, or `npx` only when `bun` is not installed or the project requires Node.
