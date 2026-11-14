@@ -16,7 +16,7 @@ Do these steps in order on a new machine.
 3. Install Ponytail.
    - Run `opencode plugin add @dietrichgebert/ponytail`.
    - Or add `"plugins": ["@dietrichgebert/ponytail"]` to `~/.config/opencode/opencode.json`.
-4. Optional. Set the default Ponytail level in `~/.config/ponytail/config.json`:
+4. Optional. Set the default Ponytail level in `~/.config/ponytail/config.json`, or `%APPDATA%\ponytail\config.json` on Windows:
    ```json
    { "defaultMode": "full" }
    ```
