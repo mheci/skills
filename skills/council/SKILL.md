@@ -11,21 +11,19 @@ fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
 Bring in three delegates to help with the user's request, usually for review
-or feedback. Use one strong model from each of three different providers, at
-high reasoning effort. If the user's instructions name council members, use
-those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol, and Gemini Pro.
+or feedback. The council members are fixed: GLM 5.3 at high reasoning effort
+(`opencode-go/glm-5.3#high`), DeepSeek 4.1 Flash 1017 at max
+(`opencode-go/deepseek-v4.1-flash#max`), and GPT 6 Luna at max
+(`opencode-go/gpt-6-luna#max`). If the user's instructions name other council
+members, use those instead. Never guess a model ID: enumerate configured
+models with `tools.opencode.models` inside `execute` or `opencode models`.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
 the harness's subagent tools. In OpenCode, use the native `subagent` tool
-with `agent: "general"` for each delegate, and enumerate configured models
-with `tools.opencode.models` inside `execute` (or `opencode models`) to pick
-one model from each of three different providers. Only the `opencode`
-provider is configured here, so by default all three delegates run on it;
-state that model diversity was not established unless the user configured other
-providers. If you cannot reach three providers, or a named
-member is unavailable, report it instead of substituting.
+with `agent: "general"` for each delegate, passing `model` with the member's
+ID and variant exactly as written above. If a named member is unavailable,
+or the subagent tool rejects its model, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -51,9 +49,9 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
-| Gemini Pro | 7/10 | 9/10 |
+| GLM 5.3 | 7/10 | 9/10 |
+| DeepSeek 4.1 Flash | 8/10 | 10/10 |
+| GPT 6 Luna | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
