@@ -1,5 +1,9 @@
 # Global instructions
 
+## Projects
+
+- Place every new project you create in `~/Vibes/<project_name>`, so all work stays contained and organized under one root. Do not create projects elsewhere unless the user explicitly asks for that location.
+
 ## Checks
 
 - For JS/TS code, always use bun for code checks: `bun <script>`, `bun test`, `bun run <task>`, and `bunx <package>`. Fall back to `node`, `npm`, or `npx` only when `bun` is not installed or the project requires Node.
