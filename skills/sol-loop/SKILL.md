@@ -56,8 +56,7 @@ If T3 tools are not listed, try one direct capability call. Outside T3, use
 a native Sol subagent and keep its ID. In OpenCode, use the native `subagent`
 tool with `agent: "general"` and a configured Sol model (enumerate with
 `tools.opencode.models` inside `execute` or `opencode models`); if no Sol model
-is configured, report the blocker. Do not substitute a model. In Claude Code,
-use a custom subagent only if it is set up to run Sol. If no route runs Sol,
+is configured, report the blocker. Do not substitute a model. If no route runs Sol,
 report the blocker. Do not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not

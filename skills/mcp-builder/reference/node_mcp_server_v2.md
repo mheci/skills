@@ -11,9 +11,9 @@ Code patterns are adapted from the [MCP TypeScript SDK examples](https://github.
 ### Install
 
 ```bash
-npm install @modelcontextprotocol/server zod
-npm install @modelcontextprotocol/express @modelcontextprotocol/node express   # Streamable HTTP only
-npm install -D @modelcontextprotocol/client typescript tsx @types/node @types/express
+bun add @modelcontextprotocol/server zod
+bun add @modelcontextprotocol/express @modelcontextprotocol/node express   # Streamable HTTP only
+bun add -d @modelcontextprotocol/client typescript tsx @types/node @types/express
 ```
 
 ### A Server in One Screen

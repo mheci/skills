@@ -31,3 +31,5 @@ Full install options: https://github.com/DietrichGebert/ponytail/blob/main/INSTA
 ## Checks
 
 Prefer `bun` over `node`, `npm`, and `npx` for tests, builds, linters, and bundled scripts. Use `bun <script>`, `bun test`, `bun run <task>`, and `bunx <package>`. Fall back to `node`, `npm`, or `npx` only when `bun` is not installed or the project requires Node.
+
+For Python, use `ruff` for code checks: `ruff check` (lint and syntax), `ruff format --check` (formatting), and `ruff check --fix` for safe fixes. Fall back to `python -m py_compile` only when `ruff` is not installed.

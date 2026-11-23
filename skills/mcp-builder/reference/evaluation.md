@@ -4,6 +4,8 @@
 
 This document provides guidance on creating comprehensive evaluations for MCP servers. Evaluations test whether LLMs can effectively use your MCP server to answer realistic, complex questions using only the tools provided.
 
+> **OpenCode note.** The harness commands below were written for the Claude Code CLI. In OpenCode, run the same eval flow with the native `subagent` tool (`agent: "general"`, `background: true`), one child per question or batch, and keep the questions, output format, and scoring rubric unchanged. Use `bun` for any JS/TS checks and `ruff` for Python checks.
+
 ---
 
 ## Quick Reference

@@ -78,7 +78,7 @@ Don't mix the two in one project: v1 code samples (imports from `@modelcontextpr
 #### 1.4 Plan Your Implementation
 
 **Understand the API:**
-Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.
+Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use OpenCode's native `websearch` and `webfetch` tools as needed.
 
 **Tool Selection:**
 Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
@@ -153,7 +153,7 @@ Review for:
 - Test with MCP Inspector: `bunx @modelcontextprotocol/inspector`
 
 **Python:**
-- Verify syntax: `python -m py_compile your_server.py`
+- Check with `ruff`: run `ruff check your_server.py` (lint plus syntax) and `ruff format --check your_server.py`. Apply safe fixes with `ruff check --fix` and format with `ruff format`. Install with `pip install ruff` if it is missing. Fall back to `python -m py_compile your_server.py` only when ruff is unavailable.
 - Test with MCP Inspector
 
 See language-specific guides for detailed testing approaches and quality checklists.
