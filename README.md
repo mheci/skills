@@ -13,6 +13,7 @@ Do these steps in order on a new machine.
 
 1. Copy `skills/*` into `~/.config/opencode/skills/`.
 2. Copy `agents/*` into `~/.config/opencode/agents/`.
+3. Copy `AGENTS.md` into `~/.config/opencode/AGENTS.md` (the global bun/ruff checks policy).
 3. Install Ponytail.
    - Run `opencode plugin add @dietrichgebert/ponytail`.
    - Or add `"plugins": ["@dietrichgebert/ponytail"]` to `~/.config/opencode/opencode.json`.
