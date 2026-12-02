@@ -251,3 +251,7 @@ Load these resources as needed during development:
   - XML format specifications
   - Example questions and answers
   - Running an evaluation with the provided scripts
+
+## Sources and recency
+
+Before using an SDK method, transport option or protocol feature, check the current MCP SDK reference and changelog, and note the date checked. Prefer the latest stable SDK over the version you remember; protocol and SDK APIs change between releases. If you cannot verify it, say "unverified" and name what you would check.

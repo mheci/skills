@@ -94,3 +94,7 @@ with sync_playwright() as p:
   - `element_discovery.py` - Discovering buttons, links, and inputs on a page
   - `static_html_automation.py` - Using file:// URLs for local HTML
   - `console_logging.py` - Capturing console logs during automation
+
+## Sources and recency
+
+Playwright APIs and browser behaviour change between releases. Before using an API or writing a selector strategy, check the installed Playwright version and the current Playwright documentation, and note the date checked. Prefer the latest stable release over the version you remember; if you cannot verify it, say "unverified" and name what you would check.

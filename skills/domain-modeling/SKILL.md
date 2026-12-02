@@ -17,6 +17,8 @@ Use OpenCode's native tools throughout:
 - `subagent({ agent: "explore", background: true, prompt })` when cross-referencing a large codebase.
 - `shell` for git history that explains how a term or decision changed.
 
+For external facts — versions, APIs, standards, policies — use `webfetch` and `websearch`, prefer the current primary source, and note the date checked. A remembered term or version is a hypothesis, not a source.
+
 ## File structure
 
 Most repos have a single context:

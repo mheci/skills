@@ -483,3 +483,7 @@ Repeating one more time the core loop here for emphasis:
 Please add steps to your TodoList, if you have such a thing, to make sure you don't forget. If you're in Cowork, please specifically put "Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases" in your TodoList to make sure it happens.
 
 Good luck!
+
+## Sources and recency
+
+When you create or edit a skill that states versions, APIs, SDK methods, prices or policies, require the skill to check the current primary source and note the date. Prefer the latest stable release over the version you remember; if a fact cannot be verified, the skill must say "unverified" and name what to check.
