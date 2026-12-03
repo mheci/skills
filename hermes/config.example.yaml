@@ -1,0 +1,3 @@
+skills:
+  external_dirs:
+    - ${SKILLS_REPO}/skills
