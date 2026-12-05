@@ -101,8 +101,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Match the model to the job.** Before each spawn, start from the role's line or default and pick the reasoning effort the job needs. OpenCode exposes effort as a model variant (`providerID/modelID#variant`) when the configured model has variants. Use a higher variant for the hardest or subtlest work, and a lower one for routine work. The `@setup-pstack` sheet records the user's choice; when it names a model that is not configured, or names `auto` or `inherit-parent`, omit `model` and let the child inherit. Never guess a model ID: enumerate configured models with the native `models` tool (`tools.opencode.models` inside `execute`) or `opencode models`. If the subagent tool rejects a model or variant, do not try another guess. Use the role's line if it is valid, otherwise inherit the parent model and say so. A model counts as rejected once a subagent tool error says it is not valid, or leaves it out of its list of valid models. Never pass a rejected model, and skip any fallback whose model is already rejected. When a skill's fallback runs out, omit `model` and say so. When only one model is configured, a panel runs on that model; state that model diversity was not established.
 
-You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different model. Agreement is high-signal.
-
 **Fresh subagents by default.** Give new work to a fresh subagent with consolidated scope, meaning the original brief, every later directive, and the prior agent's report and branch. This holds for a fix round, a follow-up, a retry, and the next unit in a later wave. Resume, message, or queue a follow-up on an existing subagent only when the new work strictly needs state that lives in that agent and is costly to move: its local checkout, its uncommitted changes, or a process it still runs, such as a dev server, a simulator, or a babysit watcher. A stop or hold order to a running agent is not reuse. A role such as a PR owner outlives its agent. Once that agent returns, a fresh agent takes the role's next round. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary.
 
 ## Harness
@@ -118,23 +116,13 @@ pstack runs natively in OpenCode V2. Read every Cursor or Claude Code tool name 
 - **Checks.** Prefer `bun` over `node`, `npm`, and `npx` for tests, builds, linters, and bundled scripts. Use `bun <script>`, `bun test`, `bun run <task>`, and `bunx <package>`. Fall back only when `bun` is not installed or the project requires Node. For Python, use `ruff` for every check: `ruff check` for lint and syntax, `ruff format --check` for formatting, `ruff check --fix` for safe fixes. Fall back to `python -m py_compile` only when `ruff` is not installed.
 - **Tools pstack doesn't ship.** `create-skill` is Cursor's built-in skill-authoring skill. Here, follow the Agent Skills format at agentskills.io or use `skill-creator` if it is installed. `deslop`, `control-cli`, and `control-ui` come from Cursor's `cursor-team-kit` plugin, which is not installed here. Without `deslop`, reread the diff before commit and cut AI slop yourself. Without the control skills, use OpenCode's native browser tools through `execute` for web and Electron, and `shell` with a PTY or timed command for CLIs and TUIs. For polling and scheduled wake-ups, use the built-in `automation` tools (`tools.automation.create` inside `execute`), which cover timers, cron, one-off scheduled runs, and event triggers; a timed `shell` command is the one-off fallback. OpenCode has no built-in `/loop` command.
 
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+
+**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+
 ## Writing the reply
 
-Write the reply clean as you draft it. A cleanup pass after drafting does not remove these patterns.
-
-- **Short declarative sentences.** One thought per sentence, ended with a period.
-- **No long-dash character anywhere.** Write a file-list bullet as a sentence ("`main.js` owns persistence and the IPC handlers") and a bold section header as its own sentence ("**Verification.** End to end via CDP").
-- **A colon as a mid-sentence connector is also out** (unslop rule 14). A colon before a list is fine.
-- **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
-- **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
-- **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
-- **Every claim carries its evidence or its label in the same sentence.** Measured, inferred, or guess. A prediction or an unseen cause is a guess. Never hand the human a check you could run.
-
-Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. Each playbook's own reply lines name only the content unique to that playbook.
-
-## Comments
-
-Comments follow the same rule as the reply. Write them clean as you go. Keep a comment only for a non-obvious *why* the code can't show. A verify or test script gets no phase-narrating comments such as `// Phase 1: add cards`. The assertion or log string documents the step, as in `assert(ok, 'persisted across restart')`. This applies to every file you produce, including the delegate's diff.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
 ## Playbooks
 

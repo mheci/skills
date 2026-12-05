@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Order work as a sequence of small units, each ending in a state you can check. Run every unit in the safe parallel set at once, and don't advance to the next wave until every unit in this one is green.
 
-**Why:** A break caught at the unit that caused it is cheap to localize. A break caught after a batch is buried, and you have already built further on a broken base. Sequencing those same units into a delivery a reviewer can replay turns "trust me" into "watch it go red, then green."
+In a sweep, migration, or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool does the edits.
 
 **Execution.** In a sweep, migration, or any run of similar edits, map the safe parallel set, run every independent change in one wave, and verify each change in the wave before starting the next wave. Each unit is a before/after bracket: known-good state, one change, run the check, then proceed to the next wave. Rebase onto clean trunk first so every check measures against the real baseline. When a lever does the edits, the per-unit check is nearly free. Run it anyway.
 

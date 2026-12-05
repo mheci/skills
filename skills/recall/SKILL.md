@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
 
-Your context lives in two records. Your own chat history holds what you did and decided. The shared record holds everything that happened around the same code under other names: the symptoms users keep reporting, the fixes that shipped and got reverted, the errors still firing in prod. That second record is what the **why** skill searches, across source control, the issue tracker, chat and issue channels, long-form docs, and error tracking. A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.
+Your context lives in two records. Your own chat history holds what you did and decided. The shared record holds everything that happened around the same code under other names: the symptoms users keep reporting, the fixes that shipped and got reverted, the errors still firing in prod. That second record lives in source control, the issue tracker, chat and issue channels, long-form docs, and error tracking. A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.
 
 Transcripts live in OpenCode's session store. On Windows that is `%LOCALAPPDATA%\opencode\opencode.db`; on Linux and macOS it is `~/.local/share/opencode/opencode.db`. Sessions belong to a project, so read only the active workspace's sessions. Prefer the OpenCode session API or a supported history export. If the store is unavailable, ask the parent for a tight digest of the prior session instead of reading another project.
 

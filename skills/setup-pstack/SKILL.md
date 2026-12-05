@@ -25,18 +25,17 @@ The default role-to-model mapping is the rule shape shown in step 5 below. If th
 
 **(a) Ask for a budget.** Use the native `question` tool, never free text. Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults. Put `large` first and label it `(Recommended)`.
 
-- `unlimited — max reasoning`
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). `unlimited`, `large`, `medium`, and `small` set the reasoning effort of every real slug, panel entries included, to `max`, `xhigh`, `high`, or `medium`. In OpenCode, effort is a model variant: `providerID/modelID#variant`. Set the variant to the chosen level when the configured model lists it; otherwise keep the model's default variant and mark the role as needing a choice. `inherit-parent` and `auto` do not change, because the child inherits the parent's model and variant. For example, a role on `opencode/big-pickle` under `large` becomes `opencode/big-pickle#xhigh` when that variant exists, and stays `opencode/big-pickle` when it does not.
+**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). `large`, `medium`, and `small` set the reasoning effort of every real slug, panel entries included, to `xhigh`, `high`, or `medium`. In OpenCode, effort is a model variant: `providerID/modelID#variant`. Set the variant to the chosen level when the configured model lists it; otherwise keep the model's default variant and mark the role as needing a choice. `inherit-parent` and `auto` do not change, because the child inherits the parent's model and variant. For example, a role on `opencode/big-pickle` under `large` becomes `opencode/big-pickle#xhigh` when that variant exists, and stays `opencode/big-pickle` when it does not.
 
 **(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Put `inherit-parent` first and label it `(Recommended)` unless the user has already chosen a diverse panel. Use the native `question` tool. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
-Every real slug written must be in the detected set. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
+Every real slug written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
 
 ### 5. Write the rule
 
