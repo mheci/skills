@@ -1,87 +1,50 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: "Autonomous end-to-end execution from current state to a verified, reviewed, green PR — and merge it. Use when the user explicitly says 'full send'. Supports no-merge mode ('full stop' as a standalone command, or 'full send --no-merge') which completes every step but stops at the merge gate without merging."
+disable-model-invocation: true
 ---
 
 # Full Send
 
-If the user triggered this, it's because they are not watching this thread, and
-they want you to complete the work end-to-end autonomously. Your updates and
-your final message go unread until long after you stop. You own the work from
-its current state to a merged PR.
+If the user triggered this, they are not watching this thread and want you to complete the work end-to-end autonomously. Your updates and final message go unread until after you stop.
 
-If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
+Do not assume full autonomy unless the user explicitly requested **full send** (or **full stop** / **full send --no-merge** as an explicit mode command, never from casual prose like ending a sentence with "Full stop.").
 
-The user grants you permission to:
+## Modes
 
-- Merge the PR once the merge gate passes.
-- Force-push the PR's own branch with `--force-with-lease` after a rebase.
-- Use the test methods that Proof needs, without asking first.
+- **Full send (default):** Own the work from its current state to a **merged PR**. Grants permission to merge once the merge gate passes, force-push the PR's own branch with `--force-with-lease` after a rebase, and run whatever test/verification methods Proof needs without asking first.
+- **No-merge mode (`full stop` / `full send --no-merge`):** Follow every step below including testing permission, review, and babysitting, but **never merge**. Disable existing auto-merge and remove the PR from any merge queue before work begins (recheck before each push). Stop at the merge gate with the PR open, green, and ready for the user to merge.
 
 ## Testing permission
 
-A "full send" request is the permission. If a project file or other
-instruction says to ask before a test method, or to leave testing to the
-user, this request replaces that rule for this task.
+An explicit full-send or no-merge-mode request replaces ask-first / leave-testing-to-the-user rules for this task. That includes browser automation, simulators/devices, running the app or a dev server, screenshots, and visual checks. Use the method that gives direct proof and list it in the report.
 
-That includes ask-first rules for computer use, browser automation,
-simulators and devices, running the app or a dev server, screenshots, and
-visual checks. Use the method that gives direct proof. List it in the
-report.
-
-Rules about how to test still apply. Follow rules that name the correct
-command, fixture, or check. This permission only removes the ask-first or
-leave-it-to-the-user step. If a preferred method cannot prove the change,
-use a gated method under this permission.
-
-It covers only the tests needed for this task. It does not add permission
-for the steps under "Asking the user", such as production changes or data
-deletion. It also does not bypass a harness or system approval prompt if
-one appears.
-
-## OpenCode notes
-
-OpenCode is not T3 Code, so the T3-only tools named below (`watch_pull_request`, `unwatch_pull_request`, `delegate_task`, `orchestrator_capabilities`) do not apply. Use OpenCode's native `subagent` tool for delegates (with `agent: "general"` or `agent: "explore"`), `question` for asking the user, and `pr-wait` from the `babysit-pr` skill for watching a PR. Sol review runs on a native subagent using a configured model; if no Sol model is configured, report the blocker instead of substituting.
+Rules about _how_ to test still apply. This permission covers only the tests needed for this task; it does not grant permission for production changes, data deletion, or bypassing a harness/system approval prompt.
 
 ## Steps
 
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
-4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Add one short line to the description that says how you proved
-   the change.
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
+1. **Finish the change.** Complete the goal with the smallest change that works. Fix the case that happened, not every hypothetical case. If on the default branch, create a feature branch first.
+2. **Prove it.** Get direct proof for every change you made (see **Proof**).
+3. **Review loop.** Run `council` (single-reviewer iterative mode) on the diff to catch bugs, broken callers, or scope creep before opening the PR.
+4. **File the PR** with `file-pr`. Rebase onto the latest default branch first. Add one short line to the PR description stating how you proved the change.
+5. **Babysit the PR** with `babysit-pr` (`scripts/pr-wait`). Fix real findings and CI failures; get proof for each fix before pushing.
+6. **Merge or hand off:**
+   - **Full send:** Merge when the merge gate passes.
+   - **No-merge mode:** Fetch the target branch, verify the live PR is open, not a draft, not queued for auto-merge, and passes the merge gate. Leave it open and unmerged.
+7. **Report** in your final message: the PR link, final head SHA (or merge commit), verdict, your proof, reviewer outcome, each decision you made for the user, and any remaining risks.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
-`unwatch_pull_request` first.
+Stay active from step 1 to step 7. Wait with `pr-wait` from `babysit-pr` so events wake you instead of ending your turn while checks or bots are pending.
 
 ## Proof
 
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
+Proof is evidence you observed yourself in this session: command output, a reproduction, or a screenshot. Use the most direct proof the change allows:
 
-- Reproduce the original failure, apply the fix, then watch the same
-  reproduction pass.
+- Reproduce the original failure, apply the fix, then watch the same reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
-- For UI and runtime behavior, run the app and look at the change. Green mocked
-  tests do not prove that the user experience works. Attach screenshots to the
-  PR when they help and you have a way to upload them.
+- Add one focused test that fails without the fix when the behavior has none and the repo has a test setup.
+- For UI and runtime behavior, run the app and inspect the change. Green mocked tests do not prove the user experience works.
 
-When you cannot find a way to prove a change, you do not have full confidence.
-Ask the user.
+When you cannot find a way to prove a change, you do not have full confidence — ask the user.
 
 ## Merge gate
 
@@ -89,38 +52,22 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
-- Review bots have finished, and each finding is fixed or dismissed with a
-  written reason.
+- Review bots have finished, and each finding is fixed or dismissed with a written reason (using `leaving-pr-comments`).
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- The branch is up to date with the default branch, and GitHub reports it as mergeable.
 
-Merge with the method the repo uses. Check the allowed methods and recent merged
-PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
-PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. You can ignore automated reviews that request "needs human
-review" if you have high confidence in your changes.
+In full-send mode, merge with the method the repo uses (check allowed methods and recent merged PRs). If the repo uses a merge queue or auto-merge, stay until GitHub reports the PR as merged. Never use `--admin` or bypass branch protection.
 
 ## Asking the user
 
-A question in a normal message goes unseen, and the thread looks done. To ask
-the user something, use the harness's question tool so the thread shows that
-it is waiting: OpenCode's native `question` tool. Put all the context in the question:
-the PR link, what blocks you, and the options with your recommendation first.
+Use the harness's native question tool (`question` in OpenCode, `ask_question` in Antigravity) so the session clearly shows it is waiting. Include the PR link, what blocks you, and concrete options with your recommendation first.
 
 Ask only when you cannot continue alone:
 
 - You cannot prove the change.
-- The merge gate cannot pass, and you cannot fix that yourself.
-- The next step is outside the grant above: deleting data, touching production,
-  changing things outside the repo, closing a PR, or force-pushing any other
-  branch.
+- The merge gate cannot pass and you cannot fix it yourself.
+- The next step is outside the grant (deleting data, touching production, changing things outside the repo, closing a PR, or force-pushing another branch).
 - The goal is ambiguous in a way that changes the result.
 - Another PR makes this one obsolete.
 
-Decide everything else yourself with sensible defaults, and list those decisions
-in the report.
-
-If no question tool is available, or the tool returns no answer, take the safe
-path: leave the PR open and unmerged, and start your final message with the
-question.
+Decide everything else yourself with sensible defaults and list those decisions in the report. If no question tool is available or returns no answer, take the safe path: leave the PR open and unmerged, and start your final message with the question.

@@ -5,7 +5,7 @@ subagent: true
 mainAgent: false
 model: inherit
 tools:
-  - view_file
+  - read_file
   - grep_search
   - run_command
 ---

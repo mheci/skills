@@ -15,7 +15,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Pick the runners from the `arena runners` line in `~/.config/opencode/pstack-models.md`. If the file or that line is missing, or the entry is `auto` or `inherit-parent`, omit `model` so the runner inherits the parent. Enumerate configured models with the native `models` tool (`tools.opencode.models` inside `execute`) or `opencode models`; never guess an ID. If the sheet names a model that is not configured, or the subagent tool rejects it, omit `model` for that seat and say so. When only one model is configured, run every seat on it and state that model diversity was not established. Spawn more runners when the arena covers multiple design directions. Use the same model N times when the work is generation-bound rather than judgment-sensitive. Pick each subagent's reasoning effort per the Subagents section of the **poteto-mode** skill.
-4. Give each candidate its own output location (a git worktree where possible, otherwise a fresh directory under `%LOCALAPPDATA%\opencode\temp\arena-<slug>\candidate-<n>\` on Windows or `$TMPDIR@arena-<slug>/candidate-<n>/` elsewhere), per the **separate-before-serializing-shared-state** principle skill.
+4. Give each candidate its own output location (a git worktree where possible, otherwise a fresh directory under `%LOCALAPPDATA%\opencode\temp\arena-<slug>\candidate-<n>\` on Windows or `$TMPDIR@arena-<slug>/candidate-<n>/` elsewhere), per the **separate-before-serializing-shared-state** principle (`../poteto-mode/references/principles.md`).
 
 ## Phase B: Fan out
 
@@ -35,13 +35,13 @@ Pick the base a future maintainer can extend most easily without breaking invari
 
 ## Phase E: Graft
 
-Walk each losing candidate once more for what is worth porting into the base, usually one or two things per candidate, not most of it. Fold each graft in by hand, per the **redesign-from-first-principles** principle skill, so the result stays coherent under one mental model. Don't paste mechanically.
+Walk each losing candidate once more for what is worth porting into the base, usually one or two things per candidate, not most of it. Fold each graft in by hand, per the **redesign-from-first-principles** principle (`../poteto-mode/references/principles.md`), so the result stays coherent under one mental model. Don't paste mechanically.
 
 If the candidates converge on one shape, that is strong agreement. Note it and ship the consensus shape. No graft is needed. If they wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
 
 ## Phase F: Verify
 
-Verify the synthesized artifact like any other output, per the **prove-it-works** principle skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
+Verify the synthesized artifact like any other output, per the **prove-it-works** principle (`../poteto-mode/references/principles.md`). If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
 
 ## Outputs
 

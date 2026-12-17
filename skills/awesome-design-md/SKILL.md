@@ -5,9 +5,9 @@ description: Build UI that matches a specific brand or website design system. Us
 
 # awesome-design-md
 
-The VoltAgent awesome-design-md collection is installed locally at:
+The VoltAgent `awesome-design-md` collection lives locally at:
 
-`C:/Users/mah/.config/opencode/awesome-design-md`
+`~/.config/opencode/awesome-design-md` (or `$AWESOME_DESIGN_MD_DIR` if set).
 
 Layout: `design-md/<site>/DESIGN.md` (84 sites) with `preview.html` next to some of them.
 
@@ -20,7 +20,7 @@ Layout: `design-md/<site>/DESIGN.md` (84 sites) with `preview.html` next to some
 
 ## How to use
 
-1. List the available sites: read `C:/Users/mah/.config/opencode/awesome-design-md/design-md`
+1. List the available sites in `<awesome-design-md>/design-md`
    (directory names double as the site key, e.g. `stripe`, `linear.app`, `notion`).
 2. Read the chosen `design-md/<site>/DESIGN.md` (it defines theme, palette, typography,
    components, layout, depth, do's/don'ts, responsive behavior, and an agent prompt guide).
@@ -34,5 +34,6 @@ Layout: `design-md/<site>/DESIGN.md` (84 sites) with `preview.html` next to some
 
 ## Not for
 
-- Design system authoring from scratch (use `ui-ux-pro-max` instead).
-- Matching a private or unlisted internal product: the collection only has the 84 listed sites.
+- Design system authoring from scratch across stacks/palettes/charts (use `ui-ux-pro-max`).
+- Original bespoke visual direction and aesthetic craft without mimicking a specific brand (use `frontend-design`).
+- Matching a private or unlisted internal product: the collection only has the listed public sites.
