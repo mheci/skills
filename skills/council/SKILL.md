@@ -53,7 +53,7 @@ R1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
 
 **Answering findings:**
 
-- **Agree:** Make the smallest fix (prefer deleting or narrowing over adding new abstractions). Add one focused test if intent needs it.
+- **Agree:** Make the smallest fix (prefer deleting or narrowing over adding new abstractions). Prove the fix directly; keep a permanent test only if it clears the repo's testing bar (otherwise delete temporary repro tests after verifying).
 - **Disagree:** State why with concrete evidence (`file:line`, test, command output).
 - **Out of scope / nit:** Decline in one line and list as follow-up.
 

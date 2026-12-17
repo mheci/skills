@@ -2,11 +2,11 @@
 
 Personal curated agent skills and configuration for **OpenCode** and **Antigravity**.
 
-> **Not sure which skill to use?** Open **[MINDMAP.md](MINDMAP.md)** for Mermaid decision trees, "which one when?" disambiguation tables, and the full 45-skill routing matrix.
+> **Not sure which skill to use?** Open **[MINDMAP.md](MINDMAP.md)** for Mermaid decision trees, "which one when?" disambiguation tables, and the full 52-skill routing matrix.
 
 ## Layout
 
-- `skills/` — 45 canonical, deduplicated skills in `agentskills.io` format (`SKILL.md`).
+- `skills/` — 52 canonical, deduplicated skills in `agentskills.io` format (`SKILL.md`).
   - Engineering principles (24 total) live inside [`skills/poteto-mode/references/principles.md`](skills/poteto-mode/references/principles.md) rather than as 24 separate top-level skills.
 - `MINDMAP.md` — Visual decision trees and use-case routing guide.
 - `opencode/agents/` — OpenCode custom subagents (`poteto-agent`, `comment-sicko`).
@@ -36,7 +36,7 @@ Personal curated agent skills and configuration for **OpenCode** and **Antigravi
 
 - `workstation.md` owns project placement (`~/Vibes/<name>`) and `bun`/`ruff` check defaults.
 - `verify-with-sources.md` owns primary-source recency citations and command/test verification discipline.
-- `skills-toolmap.md` maps OpenCode tool names (`subagent`, `question`, `shell`, `todowrite`) to Antigravity equivalents (`invoke_subagent`, `ask_question`, `run_command`, `update_steps`).
+- `skills-toolmap.md` maps OpenCode tool names (`subagent`, `question`, `shell`, `todowrite`, `/loop`, `control-ui`) to Antigravity equivalents (`invoke_subagent`, `ask_question`, `run_command`, `update_steps`, `schedule`, `browser`).
 - The Ponytail plugin owns minimal-diff discipline.
 
 ## Checks
