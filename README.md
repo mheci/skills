@@ -4,6 +4,25 @@ Personal curated agent skills and configuration for **OpenCode** and **Antigravi
 
 > **Not sure which skill to use?** Open **[MINDMAP.md](MINDMAP.md)** for Mermaid decision trees, "which one when?" disambiguation tables, and the full 52-skill routing matrix.
 
+## Quick install (`npx skills` / `bunx skills`)
+
+All 52 skills under `skills/` are compatible with [`vercel-labs/skills`](https://github.com/vercel-labs/skills):
+
+```bash
+# List all available skills
+npx skills add mheci/skills --list
+
+# Install all skills globally (or omit -g for project-local)
+npx skills add mheci/skills -g
+
+# Install specific skills only
+npx skills add mheci/skills --skill grilling --skill full-send -g
+```
+
+(`bunx skills add ...` works identically.)
+
+> `npx skills` installs `skills/*` only. Rules (`antigravity/rules/`, `AGENTS.md`) and custom subagents (`opencode/agents/`, `antigravity/agents/`) are copied per tool below.
+
 ## Layout
 
 - `skills/` — 52 canonical, deduplicated skills in `agentskills.io` format (`SKILL.md`).
@@ -16,7 +35,7 @@ Personal curated agent skills and configuration for **OpenCode** and **Antigravi
 
 ## OpenCode setup
 
-1. Copy `skills/*` into `~/.config/opencode/skills/`.
+1. Install skills with `npx skills add mheci/skills -g` (or copy `skills/*` into `~/.config/opencode/skills/`).
 2. Copy `opencode/agents/*` into `~/.config/opencode/agents/`.
 3. Copy `AGENTS.md` into `~/.config/opencode/AGENTS.md`.
 4. Install Ponytail:
@@ -27,7 +46,7 @@ Personal curated agent skills and configuration for **OpenCode** and **Antigravi
 
 ## Antigravity setup
 
-1. Copy `skills/*` into `~/.gemini/config/skills/`.
+1. Install skills with `npx skills add mheci/skills -g` (or copy `skills/*` into `~/.gemini/config/skills/`).
 2. Copy `antigravity/rules/*` into `~/.gemini/config/rules/`.
 3. Copy `antigravity/agents/*` into `~/.gemini/config/agents/`.
 4. Install Ponytail: `agy plugin install https://github.com/DietrichGebert/ponytail` (provides the always-on Ponytail rule automatically — no separate `ponytail.md` rule file is needed).
