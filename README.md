@@ -1,56 +1,63 @@
 # skills
 
-My agent skills and per-tool configuration for OpenCode, Antigravity, and Hermes.
+Personal curated agent skills and configuration for **OpenCode** and **Antigravity**.
+
+> **Not sure which skill to use?** Open **[MINDMAP.md](MINDMAP.md)** for Mermaid decision trees, "which one when?" disambiguation tables, and the full 52-skill routing matrix.
+
+## Quick install (`npx skills` / `bunx skills`)
+
+All 52 skills under `skills/` are compatible with [`vercel-labs/skills`](https://github.com/vercel-labs/skills):
+
+```bash
+# List all available skills
+npx skills add mheci/skills --list
+
+# Install all skills globally (or omit -g for project-local)
+npx skills add mheci/skills -g
+
+# Install specific skills only
+npx skills add mheci/skills --skill grilling --skill full-send -g
+```
+
+(`bunx skills add ...` works identically.)
+
+> `npx skills` installs `skills/*` only. Rules (`antigravity/rules/`, `AGENTS.md`) and custom subagents (`opencode/agents/`, `antigravity/agents/`) are copied per tool below.
 
 ## Layout
 
-- `skills/` is the canonical skill library. Each folder holds a `SKILL.md`, and all three tools read the same agentskills.io format.
-- `opencode/agents/` holds OpenCode subagent definitions.
-- `antigravity/rules/` and `antigravity/agents/` hold Antigravity rules and converted agents.
-- `hermes/` holds the Hermes configuration example.
-- `AGENTS.md` is the global projects, checks, and documentation policy for OpenCode, and this repo's own agent instructions.
+- `skills/` — 52 canonical, deduplicated skills in `agentskills.io` format (`SKILL.md`).
+  - Engineering principles (24 total) live inside [`skills/poteto-mode/references/principles.md`](skills/poteto-mode/references/principles.md) rather than as 24 separate top-level skills.
+- `MINDMAP.md` — Visual decision trees and use-case routing guide.
+- `opencode/agents/` — OpenCode custom subagents (`poteto-agent`, `comment-sicko`).
+- `antigravity/rules/` — Antigravity always-on rules (`workstation.md`, `verify-with-sources.md`, `skills-toolmap.md`).
+- `antigravity/agents/` — Antigravity custom subagents (`poteto-agent`, `comment-sicko`).
+- `AGENTS.md` — Global OpenCode policy (projects location, `bun`/`ruff` checks, documentation recency, verification).
 
 ## OpenCode setup
 
-1. Copy `skills/*` into `~/.config/opencode/skills/`.
+1. Install skills with `npx skills add mheci/skills -g` (or copy `skills/*` into `~/.config/opencode/skills/`).
 2. Copy `opencode/agents/*` into `~/.config/opencode/agents/`.
 3. Copy `AGENTS.md` into `~/.config/opencode/AGENTS.md`.
-4. Install Ponytail.
-   - Run `opencode plugin add @dietrichgebert/ponytail`.
-   - Or add `"plugins": ["@dietrichgebert/ponytail"]` to `~/.config/opencode/opencode.json`.
-5. Optional. Set the default Ponytail level in `~/.config/ponytail/config.json`, or `%APPDATA%\ponytail\config.json` on Windows:
-   ```json
-   { "defaultMode": "full" }
-   ```
-   The levels are `lite`, `full`, `ultra`, and `off`. The default is `full`.
-6. Restart OpenCode or reload the plugin.
-7. Verify. Run `/ponytail` in a session. The reply names the active level.
-
-Ponytail injects its ruleset every turn and adds `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help`. It is distributed from `DietrichGebert/ponytail` on GitHub and `@dietrichgebert/ponytail` on npm.
-
-Full install options: https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#opencode
+4. Install Ponytail:
+   - Run `opencode plugin add @dietrichgebert/ponytail`, or add `"plugins": ["@dietrichgebert/ponytail"]` to `~/.config/opencode/opencode.json`.
+   - Optional: set `{ "defaultMode": "full" }` in `~/.config/ponytail/config.json` (or `%APPDATA%\ponytail\config.json` on Windows).
+5. Optional: run `@setup-pstack` in OpenCode to generate `~/.config/opencode/pstack-models.md` for per-role subagent models.
+6. Verify by running `/ponytail` in a session.
 
 ## Antigravity setup
 
-1. Copy `skills/*` into `~/.gemini/config/skills/`.
+1. Install skills with `npx skills add mheci/skills -g` (or copy `skills/*` into `~/.gemini/config/skills/`).
 2. Copy `antigravity/rules/*` into `~/.gemini/config/rules/`.
 3. Copy `antigravity/agents/*` into `~/.gemini/config/agents/`.
-4. Install Ponytail: `agy plugin install https://github.com/DietrichGebert/ponytail`.
+4. Install Ponytail: `agy plugin install https://github.com/DietrichGebert/ponytail` (provides the always-on Ponytail rule automatically — no separate `ponytail.md` rule file is needed).
 
-Antigravity has no lifecycle hooks, so levels do not persist there: `antigravity/rules/ponytail.md` pins the ruleset at full every turn, and `/ponytail ultra` loads the ultra skill for a single turn. `antigravity/rules/skills-toolmap.md` maps the OpenCode tool names the skills use to Antigravity's `invoke_subagent` and friends.
+### How Antigravity rules stay conflict-free
 
-## Hermes setup
-
-Hermes reads the same `skills/` tree directly. Point it at the clone in `~/.hermes/config.yaml`, or copy `hermes/config.example.yaml` and replace the path:
-
-```yaml
-skills:
-  external_dirs:
-    - ${SKILLS_REPO}/skills
-```
-
-Set `SKILLS_REPO` to this checkout, or use an absolute path. For project-local skills, copy or symlink `skills/*` into `<project>/.agents/skills/`. Hermes has no global rules directory, so copy `AGENTS.md` into a project root when you want the projects, checks, and recency policy there.
+- `workstation.md` owns project placement (`~/Vibes/<name>`) and `bun`/`ruff` check defaults.
+- `verify-with-sources.md` owns primary-source recency citations and command/test verification discipline.
+- `skills-toolmap.md` maps OpenCode tool names (`subagent`, `question`, `shell`, `todowrite`, `/loop`, `control-ui`) to Antigravity equivalents (`invoke_subagent`, `ask_question`, `run_command`, `update_steps`, `schedule`, `browser`).
+- The Ponytail plugin owns minimal-diff discipline.
 
 ## Checks
 
-See `AGENTS.md`.
+See [`AGENTS.md`](AGENTS.md).

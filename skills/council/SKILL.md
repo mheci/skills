@@ -1,46 +1,76 @@
 ---
 name: council
-description: Trigger this if the user says 'council'.
+description: "Structured code or design review using subagent reviewers. Supports two modes: (1) single-reviewer iterative review-fix loop (up to 3 rounds, replacing sol-loop) and (2) multi-delegate scored panel review (N reviewers out of 10). Use when the user says 'council', 'review loop', or wants an iterative or multi-reviewer audit."
+disable-model-invocation: true
 ---
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+Structured subagent review for code changes or designs before (or after) opening a PR.
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. The council members are fixed: GLM 5.3 at high reasoning effort
-(`opencode-go/glm-5.3#high`), DeepSeek 4.1 Flash 1017 at max
-(`opencode-go/deepseek-v4.1-flash#max`), and GPT 6 Luna at max
-(`opencode-go/gpt-6-luna#max`). If the user's instructions name other council
-members, use those instead. Never guess a model ID: enumerate configured
-models with `tools.opencode.models` inside `execute` or `opencode models`.
+Before starting a review, address outstanding PR comments, fix known issues, and run relevant local checks. Give reviewers the updated implementation; do not defer known fixes until reviews return. (Skip fixes only if the user wants to discard the implementation and explore new ideas.)
 
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. In OpenCode, use the native `subagent` tool
-with `agent: "general"` for each delegate, passing `model` with the member's
-ID and variant exactly as written above. If a named member is unavailable,
-or the subagent tool rejects its model, report it instead of substituting.
+## Choose a mode
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+- **Iterative loop mode (default for pre-PR hardening / `full-send`):** 1 reviewer, up to 3 rounds (5 for security, auth, data loss, or concurrency with an open blocker). Minimal fixes between rounds until `APPROVE`.
+- **Scored panel mode (default when the user says `council` for multi-perspective audit):** 2-3 independent read-only delegates in parallel, each giving a score out of 10, summarized into a round-by-round score table.
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
-instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score.
+## Selecting reviewer models
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+- **OpenCode:** Enumerate configured models via `tools.opencode.models` or `opencode models`. Never guess a model slug. Use the models the user named, or pick distinct configured models for a panel. If only one model is configured, run on the inherited model and state that model diversity was not established.
+- **Antigravity:** Spawn delegates with `invoke_subagent` (`research` for read-only review, or `self`/`poteto-agent` if running commands). Antigravity uses one provider, so run seats on the inherited model and state that model diversity was not established.
 
-If the work ends in a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+Do not edit scoped files while any reviewer is still reading the same checkout.
+
+## Scope
+
+Run `git status --short`. Do not stash, discard, or include unrelated changes. Find the base after `git fetch origin`:
+
+- **PR:** `gh pr view <n> --json baseRefName,headRefOid`, then `git merge-base HEAD origin/<baseRefName>`.
+- **Local:** `git merge-base HEAD origin/<default-branch>` (or `HEAD` for uncommitted changes only).
+
+Use one diff command across all rounds. State intent and out-of-scope in 1-2 sentences, and include check results in the brief.
+
+## Mode 1: Iterative review-fix loop
+
+- **Budget:** Default 3 rounds (extend to 5 only for security, auth, permissions, data loss, or state/concurrency while a blocker or should stays open with evidence). Stop early if a round returns only nits.
+- **One reviewer only.** The reviewer must not edit, commit, push, comment on PRs, or spawn subagents.
+- **Keep a ledger:** stable ID (`R1`, `R2`, ...), severity (`blocker`, `should`, `nit`), outcome (`fixed`, `disagree`, `declined`), and evidence.
+
+**Round 1 brief:**
+
+```text
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: <abs path> | Base: <sha> | Intent: <intent> | Out of scope: <scope> | Checks: <results>
+Inspect: git diff <base> [-- <paths>] and git status --short (read untracked).
+Read surrounding code. Find bugs, broken callers, and mismatch with intent.
+Skip style unless it hides a bug. Hold to the smallest change. Flag code, tests, or guards the intent does not need.
+Severity: blocker = intended case wrong; should = real bug callers will hit; nit = rest.
+Reply with:
+VERDICT: APPROVE or CHANGES
+R1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+```
+
+**Answering findings:**
+
+- **Agree:** Make the smallest fix (prefer deleting or narrowing over adding new abstractions). Prove the fix directly; keep a permanent test only if it clears the repo's testing bar (otherwise delete temporary repro tests after verifying).
+- **Disagree:** State why with concrete evidence (`file:line`, test, command output).
+- **Out of scope / nit:** Decline in one line and list as follow-up.
+
+Re-run checks and `git diff --shortstat <base>`. If review grew the diff unnecessarily, cut first. Only start the next round if budget remains and a `blocker`/`should` is open or behavior code changed. Pass the ledger so the reviewer checks only open IDs and changed code.
+
+**Stop condition:** `APPROVE` on the current behavior diff with no open `blocker`/`should`, OR budget ends / an item stays disputed after two replies (present both sides in 2-3 lines each for the user to decide; budget exhaustion is not approval).
+
+## Mode 2: Scored multi-delegate panel
+
+1. Spawn 2-3 parallel read-only delegates with the request, diff/scope, and intent. Ask each for concrete findings and a score out of 10.
+2. When a result arrives, verify its findings against the code immediately (do not edit while other delegates still read the same checkout).
+3. Summarize findings, disagreements, and recommended next steps.
+4. If you agree with recommendations, apply minimal fixes, re-run checks, and run a fresh round until delegates are satisfied. Fight scope creep relentlessly.
+
+**PR / final report score table:**
+
+If the work ends in a PR, place this section in the PR description (above the model/harness line); edit the description rather than posting a comment. If there is no PR, put it in the final reply:
 
 ```markdown
 ## Council review
@@ -49,18 +79,12 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| GLM 5.3 | 7/10 | 9/10 |
-| DeepSeek 4.1 Flash | 8/10 | 10/10 |
-| GPT 6 Luna | 7/10 | 9/10 |
+| Reviewer 1 (<model>) | 7/10 | 9/10 |
+| Reviewer 2 (<model>) | 8/10 | 10/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
+If a delegate gives no score, write `no score`. Never invent one.
 
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
+## Report
 
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+Summarize: mode used, rounds, model(s) (noting if model diversity was not established), diff size before/after, fixed vs declined findings with reasons, and whether changes were pushed.

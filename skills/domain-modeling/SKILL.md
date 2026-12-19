@@ -7,21 +7,9 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
-## Tools
-
-Use OpenCode's native tools throughout:
-
-- `read`, `grep`, and `glob` to find the current glossary, ADRs, and the code that contradicts a stated term.
-- `write` and `edit` to update `GLOSSARY.md` and create ADRs.
-- `question` for every challenge that asks the user to choose between terms or confirm a boundary. Put the recommended term first and label it `(Recommended)`. Do not ask in plain chat text.
-- `subagent({ agent: "explore", background: true, prompt })` when cross-referencing a large codebase.
-- `shell` for git history that explains how a term or decision changed.
-
-For external facts — versions, APIs, standards, policies — use `webfetch` and `websearch`, prefer the current primary source, and note the date checked. A remembered term or version is a hypothesis, not a source.
-
 ## File structure
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
@@ -55,11 +43,11 @@ Create files lazily: only when you have something to write. If no `GLOSSARY.md` 
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately with the `question` tool. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?" Offer the two terms as options, recommended first.
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
-When the user uses vague or overloaded terms, propose a precise canonical term with the `question` tool. "You're saying 'account': do you mean the Customer or the User? Those are different things." Offer the candidate terms, recommended first.
+When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
 ### Discuss concrete scenarios
 
@@ -67,11 +55,11 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 ### Cross-reference with code
 
-When the user states how something works, check whether the code agrees with `grep` and `read`. If you find a contradiction, surface it with the `question` tool: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
+When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there with `edit` (or `write` when creating it). Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
@@ -83,4 +71,4 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md). Create the file with `write` under `docs/adr/` and number it from the existing files found with `glob`.
+If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).

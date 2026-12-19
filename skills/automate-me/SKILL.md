@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via skill-creator + unslop, optionally pulling fresh evidence from recent transcripts."
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ A guided flow for turning the user's working conventions into a skill agents wil
 
 This skill orchestrates three others: an inline mining pass (see step 1), a manual skill-authoring pass (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
 
-OpenCode has no built-in skill-authoring skill. Author the file directly with `write` and `edit`, following the Agent Skills format at agentskills.io: a folder under `~/.config/opencode/skills/<name>/` with a `SKILL.md` whose YAML frontmatter carries `name` and `description`. "`create-skill`" below means this manual pass. Load the **unslop** skill with `skill({ id: "unslop" })` before drafting prose.
+Use `skill-creator` (or follow the Agent Skills format at agentskills.io directly) to author the folder under `<skills>/<name>/SKILL.md` with valid YAML frontmatter (`name` and `description`). Load `unslop` before drafting prose.
 
 ## Flow
 
@@ -101,6 +101,6 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 ## When not to use
 
-- User wants a task-specific skill (not working conventions): `create-skill` alone, no mining required.
+- User wants a task-specific skill (not working conventions): use `skill-creator` alone, no history mining required.
 - User wants to capture one narrow workflow (e.g. "how I write commit messages"). That's a regular skill, not a mode skill.
 

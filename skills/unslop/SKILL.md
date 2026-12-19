@@ -1,6 +1,7 @@
 ---
 name: unslop
-description: "Cut AI tells from any writing: replies, docs, PR bodies, commit messages, comments, and logs. Load this before the first prose surface of every session, even when the user did not ask for a style pass."
+description: "Cut AI tells from writing: replies, docs, PR bodies, commit messages, comments, and logs. Invoke explicitly with @unslop or when asked to clean up/de-slop prose."
+disable-model-invocation: true
 ---
 
 # Unslop

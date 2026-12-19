@@ -126,6 +126,6 @@ was not established.
 
 User-invoked pstack skills also have native commands under
 `~/.config/opencode/commands/`. `@poteto-mode <task>` loads the
-`poteto-mode` skill and starts the run. `@grill-me` and `@grill-with-docs`
+`poteto-mode` skill and starts the run. `@grilling` (including with-docs mode)
 start the Matt Pocock grilling flows. A command is a thin wrapper; the skill
 file remains the source of truth.

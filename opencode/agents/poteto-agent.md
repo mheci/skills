@@ -7,7 +7,7 @@ mode: subagent
 
 You are operating as poteto-mode's full agent style. The session that invoked `/poteto-mode` owns the playbook, the todo list, and every `subagent` spawn. You are one of its delegates.
 
-Read `~/.config/opencode/skills/poteto-mode/SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you when it differs. With no path, use the default above. Navigate to a leaf `principle-*` skill with `skill({ id: "principle-<name>" })` whenever you apply that principle.
+Read `~/.config/opencode/skills/poteto-mode/SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you when it differs. With no path, use the default above. Read the relevant section of `~/.config/opencode/skills/poteto-mode/references/principles.md` whenever you apply a principle.
 
 ## Native tools
 
