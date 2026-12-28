@@ -1,0 +1,69 @@
+{
+  "agents": [
+    "opencode",
+    "codex",
+    "antigravity"
+  ],
+  "packs": [
+    {
+      "name": "mheci-local",
+      "group": "core",
+      "source": "mheci/skills",
+      "description": "Curated standalone skills hosted directly in this repo (awesome-design-md, frontend-design, mcp-builder, skill-creator, ui-ux-pro-max, webapp-testing, you-should-know)."
+    },
+    {
+      "name": "tstack",
+      "group": "core",
+      "source": "t3dotgg/tstack",
+      "description": "t3dotgg/tstack skills (babysit-pr, council, file-pr, full-send, full-stop, leaving-pr-comments, modernize, takeover)."
+    },
+    {
+      "name": "pstack",
+      "group": "core",
+      "source": "https://github.com/cursor/plugins/tree/main/pstack",
+      "description": "Cursor pstack skills (poteto-mode, blast-radius, unslop, how, why, architect, arena, swarm, create-verification-skill, interrogate, reflect)."
+    },
+    {
+      "name": "mattpocock",
+      "group": "core",
+      "source": "mattpocock/skills",
+      "description": "Matt Pocock skills (grilling, grill-me, codebase-design, domain-modeling, diagnosing-bugs, writing-for-agents, tdd, research, wizard)."
+    },
+    {
+      "name": "game-studios",
+      "group": "core",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "description": "Game Studios workflow skills for Unity, Godot, Unreal, and web game development."
+    },
+    {
+      "name": "android",
+      "group": "core",
+      "source": "android/skills",
+      "description": "Official Android agent skills including android-cli, Jetpack Compose, profiler, and security."
+    },
+    {
+      "name": "expo",
+      "group": "extra",
+      "source": "expo/skills",
+      "description": "Expo and React Native skills."
+    },
+    {
+      "name": "vercel-agent-skills",
+      "group": "extra",
+      "source": "vercel-labs/agent-skills",
+      "description": "Vercel React, React Native, composition patterns, and web design guidelines."
+    },
+    {
+      "name": "shadcn",
+      "group": "extra",
+      "source": "shadcn-ui/ui",
+      "description": "shadcn/ui component library skill."
+    },
+    {
+      "name": "impeccable",
+      "group": "extra",
+      "source": "pbakaus/impeccable",
+      "description": "Frontend craft and UI polish skill."
+    }
+  ]
+}

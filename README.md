@@ -1,80 +1,65 @@
 # skills
 
-Personal curated agent skills, global `AGENTS.md` policy, on-demand reference docs, and per-tool config for OpenCode, Codex, and Antigravity on FHS Linux (Arch and Debian) and Windows 11.
+Personal agent setup for OpenCode, Codex, and Antigravity on FHS Linux (Arch and Debian) and Windows 11. Combines a slim global `AGENTS.md`, six on-demand reference docs under `refs/`, curated local skills, and automated `npx skills` installation of upstream packs (tstack, pstack, Matt Pocock, Game Studios, Android, and web/mobile design packs).
 
-> Not sure which skill to use? Open [MINDMAP.md](MINDMAP.md) for Mermaid decision trees, disambiguation tables, and the full 52-skill routing matrix.
+## Agent auto-install instructions
 
-## Quick install
+When a user points an agent at `mheci/skills` to set up their environment, execute the full bootstrap automatically without vendoring upstream repos manually:
 
-All 52 skills under `skills/` work with [`vercel-labs/skills`](https://github.com/vercel-labs/skills):
+1. Clone this repository (or use the current checkout) and run the installer script:
+   - Linux (Arch, Debian): `./install.sh` (pass `--core-only` to skip extra web/mobile packs)
+   - Windows 11 (PowerShell 7 or 5.1): `.\install.ps1` (pass `-CoreOnly` to skip extra packs)
+2. If running without a local clone, install every pack listed in [`skills-manifest.json`](skills-manifest.json) with `npx --yes skills add <source> -g -y --skill '*' -a opencode -a codex -a antigravity`, then stage `AGENTS.md` and `refs/*.md` into `~/.agents/` and link `~/.agents/AGENTS.md` to `~/.config/opencode/AGENTS.md`, `~/.codex/AGENTS.md`, and `~/.gemini/config/AGENTS.md`.
+
+### Direct `npx skills` commands (core packs)
 
 ```bash
-# List all available skills
-bunx skills add mheci/skills --list
-
-# Install all skills globally (or omit -g for project-local)
-bunx skills add mheci/skills -g
-
-# Install specific skills only
-bunx skills add mheci/skills --skill grilling --skill full-send -g
+npx --yes skills add mheci/skills -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add t3dotgg/tstack -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add https://github.com/cursor/plugins/tree/main/pstack -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add mattpocock/skills -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add Donchitos/Claude-Code-Game-Studios -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add android/skills -g -y --skill '*' -a opencode -a codex -a antigravity
 ```
 
-(`npx skills add ...` works identically.)
-
-> `skills` installs `skills/*` only. Sync `AGENTS.md`, `refs/`, and per-tool files below.
-
-## Sync global instructions (`AGENTS.md` and `refs/`)
-
-Run the sync script from the repo checkout to stage `AGENTS.md` and `refs/*.md` into `~/.agents/` and link `~/.agents/AGENTS.md` into OpenCode, Codex, and Antigravity:
+Extra web and mobile packs (also installed by `install.sh` / `install.ps1` unless `--core-only` is passed):
 
 ```bash
-# Linux (Arch, Debian)
+npx --yes skills add expo/skills -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add vercel-labs/agent-skills -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add shadcn-ui/ui -g -y --skill '*' -a opencode -a codex -a antigravity
+npx --yes skills add pbakaus/impeccable -g -y --skill '*' -a opencode -a codex -a antigravity
+```
+
+## Sync global `AGENTS.md` and `refs/` only
+
+If skills are already installed and you only want to refresh `~/.agents/AGENTS.md`, `~/.agents/refs/*.md`, and the links into OpenCode, Codex, and Antigravity:
+
+```bash
+# Linux
 ./sync-agents.sh
 ```
 
 ```powershell
-# Windows 11 (PowerShell 7 or 5.1)
+# Windows 11
 .\sync-agents.ps1
 ```
-
-Targets linked to `~/.agents/AGENTS.md`:
-- `~/.config/opencode/AGENTS.md` (OpenCode)
-- `~/.codex/AGENTS.md` (Codex)
-- `~/.gemini/config/AGENTS.md` (Antigravity)
 
 ## Layout
 
 - `AGENTS.md`: slim always-loaded core policy (inbox silence, `/unslop` and skill pointers, autonomy and question-tool gates, `~/Projects` + linked worktrees, FHS Linux and Windows 11 defaults, engineering leanings, blast-radius auto-triggers, behavioral verification, `.agents/benchmarks.md` hard-numbers log, zero-silencing, and doc recency).
 - `refs/`: six on-demand reference files loaded through context pointers in `AGENTS.md`:
-  - `refs/platforms.md`: Arch/Debian and Windows 11 shell, encoding, `mise`/`pixi`/host package hierarchy, and per-OS error traps.
+  - `refs/platforms.md`: Arch/Debian and Windows 11 shells, encoding, `mise`/`pixi`/host package hierarchy, and per-OS error traps.
   - `refs/tools.md`: modern CLI utilities and benchmarking/profiling tools.
   - `refs/verification.md`: blast-radius auto-triggers, adversarial reviewer rules, red-green verification, `.agents/benchmarks.md` format, and anti-faking guardrails.
   - `refs/stack-web-js.md`: JS/TS (Bun-first with `bun check`), React, React Native/Expo, Cloudflare Workers, Firebase, SQL.
   - `refs/stack-systems-backend.md`: Python (`uv`/`ruff`/`ty` + `pixi`), Rust, Go, Zig, C/C++, Containers/OCI, Bash/zsh, PowerShell 7.
   - `refs/stack-apps-games.md`: C# and Unity, Godot/GDScript, Flutter and Dart, Kotlin.
+- `skills-manifest.json`: declarative list of all local and upstream skill packs installed via `npx skills`.
+- `install.sh` and `install.ps1`: full cross-platform bootstrap (runs `npx skills add` for every pack, syncs `AGENTS.md` + `refs/`, and copies per-tool subagent/rule files).
 - `sync-agents.sh` and `sync-agents.ps1`: stages `AGENTS.md` + `refs/` into `~/.agents/` and links OpenCode, Codex, and Antigravity.
-- `skills/`: 52 canonical, deduplicated skills in `agentskills.io` format (`SKILL.md`). Engineering principles (24 total) live inside [`skills/poteto-mode/references/principles.md`](skills/poteto-mode/references/principles.md).
+- `skills/`: 7 curated standalone skills kept directly in this repo (`awesome-design-md`, `frontend-design`, `mcp-builder`, `skill-creator`, `ui-ux-pro-max`, `webapp-testing`, `you-should-know`). Upstream packs (`tstack`, `pstack`, `mattpocock/skills`, `Game Studios`, `android/skills`, etc.) are pulled directly from upstream via `npx skills` instead of vendored copies.
 - `MINDMAP.md`: visual decision trees and use-case routing guide.
 - `opencode/agents/`: OpenCode custom subagents (`poteto-agent`, `comment-sicko`).
 - `antigravity/rules/`: Antigravity-only tool translation rule (`skills-toolmap.md`).
 - `antigravity/agents/`: Antigravity custom subagents (`poteto-agent`, `comment-sicko`).
-
-## OpenCode setup
-
-1. Install skills with `bunx skills add mheci/skills -g` (or copy `skills/*` into `~/.config/opencode/skills/`).
-2. Copy `opencode/agents/*` into `~/.config/opencode/agents/`.
-3. Run `./sync-agents.sh` (Linux) or `.\sync-agents.ps1` (Windows).
-4. Optional: install Ponytail (`opencode plugin add @dietrichgebert/ponytail`) and run `@setup-pstack` to generate `~/.config/opencode/pstack-models.md`.
-
-## Codex setup
-
-1. Install skills with `bunx skills add mheci/skills -g` (or link into `~/.codex/skills/`).
-2. Run `./sync-agents.sh` (Linux) or `.\sync-agents.ps1` (Windows) to link `~/.codex/AGENTS.md`.
-
-## Antigravity setup
-
-1. Install skills with `bunx skills add mheci/skills -g` (or copy `skills/*` into `~/.gemini/config/skills/`).
-2. Copy `antigravity/rules/skills-toolmap.md` into `~/.gemini/config/rules/` (maps OpenCode skill tool names to Antigravity equivalents).
-3. Copy `antigravity/agents/*` into `~/.gemini/config/agents/`.
-4. Run `./sync-agents.sh` (Linux) or `.\sync-agents.ps1` (Windows) to link `~/.gemini/config/AGENTS.md`.
-5. Optional: install Ponytail with `agy plugin install https://github.com/DietrichGebert/ponytail`.

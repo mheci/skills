@@ -1,6 +1,6 @@
 # Skill Mind Map & Routing Guide
 
-A complete decision map for all **52 canonical skills**, **global instructions (`AGENTS.md` + `refs/`)**, and **23 `poteto-mode` playbooks** in `mheci/skills` (OpenCode, Codex, and Antigravity).
+A complete decision map for the skill ecosystem bootstrapped by `mheci/skills` (OpenCode, Codex, and Antigravity): 7 local curated skills in `skills/`, upstream packs installed via `npx skills` (`tstack`, `pstack`, `mattpocock/skills`, `Game Studios`, `android/skills`, plus optional web/mobile packs in `skills-manifest.json`), and global instructions (`AGENTS.md` + `refs/`).
 
 > **Rule of thumb:** Everyday small-to-medium work needs no skill at all. Your always-on `AGENTS.md` (with on-demand `refs/`) already enforces inbox silence, `~/Projects` + linked worktrees, `bun`/`ruff`/`ty` checks, blast-radius proof, hard-number benchmarks, zero-silencing, and primary-source recency. Reach for a skill when you want a specific protocol, interview, review, or multi-agent workflow.
 
