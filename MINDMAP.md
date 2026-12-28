@@ -1,8 +1,8 @@
 # Skill Mind Map & Routing Guide
 
-A complete decision map for all **52 canonical skills**, **always-on rules**, and **23 `poteto-mode` playbooks** in `mheci/skills` (OpenCode + Antigravity).
+A complete decision map for all **52 canonical skills**, **global instructions (`AGENTS.md` + `refs/`)**, and **23 `poteto-mode` playbooks** in `mheci/skills` (OpenCode, Codex, and Antigravity).
 
-> **Rule of thumb:** Everyday small-to-medium work needs **no skill at all** — your always-on rules (`ponytail` + `workstation` + `verify-with-sources`) already keep changes minimal, checked with `bun`/`ruff`, and verified against primary sources. Reach for a skill when you want a specific protocol, interview, review, or multi-agent workflow.
+> **Rule of thumb:** Everyday small-to-medium work needs no skill at all. Your always-on `AGENTS.md` (with on-demand `refs/`) already enforces inbox silence, `~/Projects` + linked worktrees, `bun`/`ruff`/`ty` checks, blast-radius proof, hard-number benchmarks, zero-silencing, and primary-source recency. Reach for a skill when you want a specific protocol, interview, review, or multi-agent workflow.
 
 ---
 
@@ -118,7 +118,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     E1["How big and autonomous is the task?"]
-    E1 -->|Small/medium, interactive| Plain["No skill needed — Ponytail + workstation + verify-with-sources"]
+    E1 -->|Small/medium, interactive| Plain["No skill needed (AGENTS.md + refs/ already handle defaults)"]
     E1 -->|Bug/feature with cheap local test target| TDD["@tdd — red-green-refactor"]
     E1 -->|Human-only setup, credentials, or cutover| Wiz["wizard — interactive bash script guiding the human step-by-step"]
     E1 -->|Independent parallel slices or worker race| Swarm["@swarm — fan out N workers, drain, one report"]
@@ -195,15 +195,14 @@ flowchart TD
 
 ---
 
-## 4. Always-On Rules vs. On-Demand Skills
+## 4. Always-on instructions vs. on-demand skills
 
-| Layer | OpenCode | Antigravity | Purpose |
-|---|---|---|---|
-| **Ponytail** | `@dietrichgebert/ponytail` plugin | Ponytail plugin (`AGENTS.md`) | Lazy senior dev mode: smallest complete change, no speculative abstractions |
-| **Workstation** | `AGENTS.md` (Projects + Checks) | `antigravity/rules/workstation.md` | New projects in `~/Vibes/<name>`, `bun` for JS/TS, `ruff` for Python |
-| **Verify with sources** | `AGENTS.md` (Docs & Verification) | `antigravity/rules/verify-with-sources.md` | Never trust stale memory; cite primary sources + date; never claim unrun checks |
-| **Tool map** | N/A (skills are OpenCode-native) | `antigravity/rules/skills-toolmap.md` | Maps `subagent`/`question`/`shell`/`todowrite`/`/loop`/`control-ui` to Antigravity native tools |
-| **Custom subagents** | `opencode/agents/{poteto-agent,comment-sicko}.md` | `antigravity/agents/{poteto-agent,comment-sicko}.md` | Registered delegates for `poteto-mode` and `no-comments` |
+| Layer | OpenCode | Codex | Antigravity | Purpose |
+|---|---|---|---|---|
+| **Global core** | `~/.config/opencode/AGENTS.md` | `~/.codex/AGENTS.md` | `~/.gemini/config/AGENTS.md` | Linked to `~/.agents/AGENTS.md` via `sync-agents.{sh,ps1}`: inbox silence, autonomy, `~/Projects` + worktrees, leanings, blast-radius, verification, zero-silencing, recency |
+| **On-demand refs** | `~/.agents/refs/*.md` | `~/.agents/refs/*.md` | `~/.agents/refs/*.md` | Six disclosed references (`platforms`, `tools`, `verification`, `stack-web-js`, `stack-systems-backend`, `stack-apps-games`) loaded only when their pointer triggers |
+| **Tool map** | N/A | N/A | `antigravity/rules/skills-toolmap.md` | Maps OpenCode skill tool names (`subagent`, `question`, `shell`, `todowrite`, `/loop`, `control-ui`) to Antigravity native tools |
+| **Custom subagents** | `opencode/agents/{poteto-agent,comment-sicko}.md` | N/A | `antigravity/agents/{poteto-agent,comment-sicko}.md` | Registered delegates for `poteto-mode` and `no-comments` |
 
 ---
 
