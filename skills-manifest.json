@@ -9,7 +9,7 @@
       "name": "mheci-local",
       "group": "core",
       "source": "mheci/skills",
-      "description": "Curated standalone skills hosted directly in this repo (awesome-design-md, frontend-design, mcp-builder, skill-creator, ui-ux-pro-max, webapp-testing, you-should-know)."
+      "description": "Curated standalone skills hosted directly in this repo (awesome-design-md, cancel-flows, frontend-design, mcp-builder, onboarding-flows, paywall-design, skill-creator, ui-ux-pro-max, webapp-testing, you-should-know)."
     },
     {
       "name": "tstack",

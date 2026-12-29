@@ -32,6 +32,9 @@ Reach for installed skills by trigger:
 - `~/.agents/skills/diagnosing-bugs/SKILL.md`: debugging hard bugs or performance regressions.
 - `~/.agents/skills/create-verification-skill/SKILL.md`: adding a scripted app-driving verification loop to a repo.
 - `~/.agents/skills/writing-for-agents/SKILL.md`: creating or editing skills, `AGENTS.md`, or reference docs.
+- `~/.agents/skills/onboarding-flows/SKILL.md`: designing, building, or auditing first-run onboarding, personalized plan screens, permission pre-prompts, or Day-1 checklists.
+- `~/.agents/skills/paywall-design/SKILL.md`: designing, building, or auditing paywalls, trial timelines, plan comparisons, or store billing disclosures.
+- `~/.agents/skills/cancel-flows/SKILL.md`: designing, building, or auditing subscription management, cancel check-in surveys, pause/downgrade offers, or Click-to-Cancel flows.
 
 ## Engineering leanings and proactive actioning
 

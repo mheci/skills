@@ -251,13 +251,16 @@ flowchart TD
 | [`android-cli`](skills/android-cli/SKILL.md) | `auto` | Installing and using Google's `android` CLI (AVDs, APKs, SDK, Compose previews) |
 | [`mcp-builder`](skills/mcp-builder/SKILL.md) | `auto` | Building MCP servers in Python (FastMCP) or Node/TypeScript (MCP SDK) |
 
-### D. UI & Visual Design (3)
+### D. UI, Lifecycle & Visual Design (6)
 
 | Skill | Invocation | Trigger / When to use |
 |---|---|---|
 | [`awesome-design-md`](skills/awesome-design-md/SKILL.md) | `auto` | Style a UI like a known product (Stripe, Linear, Notion, Vercel...) via `DESIGN.md` |
 | [`ui-ux-pro-max`](skills/ui-ux-pro-max/SKILL.md) | `auto` | Data-driven design systems, palettes, typography, charts, and 22-stack UI implementation |
 | [`frontend-design`](skills/frontend-design/SKILL.md) | `auto` | Bespoke, high-craft visual direction and intentional UI aesthetics |
+| [`onboarding-flows`](skills/onboarding-flows/SKILL.md) | `auto` | First-run onboarding, multi-intent quizzes, personalized plans, permission pre-prompts, Day-1 checklists |
+| [`paywall-design`](skills/paywall-design/SKILL.md) | `auto` | Post-onboarding paywalls, contextual gates, trial timelines, comparison tables, store disclosures |
+| [`cancel-flows`](skills/cancel-flows/SKILL.md) | `auto` | Subscription management, single-select cancel surveys, pause/downgrade offers, Click-to-Cancel care |
 
 ### E. Verify, Benchmark & Review (8)
 

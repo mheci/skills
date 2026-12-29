@@ -58,7 +58,7 @@ If skills are already installed and you only want to refresh `~/.agents/AGENTS.m
 - `skills-manifest.json`: declarative list of all local and upstream skill packs installed via `npx skills`.
 - `install.sh` and `install.ps1`: full cross-platform bootstrap (runs `npx skills add` for every pack, syncs `AGENTS.md` + `refs/`, and copies per-tool subagent/rule files).
 - `sync-agents.sh` and `sync-agents.ps1`: stages `AGENTS.md` + `refs/` into `~/.agents/` and links OpenCode, Codex, and Antigravity.
-- `skills/`: 7 curated standalone skills kept directly in this repo (`awesome-design-md`, `frontend-design`, `mcp-builder`, `skill-creator`, `ui-ux-pro-max`, `webapp-testing`, `you-should-know`). Upstream packs (`tstack`, `pstack`, `mattpocock/skills`, `Game Studios`, `android/skills`, etc.) are pulled directly from upstream via `npx skills` instead of vendored copies.
+- `skills/`: 10 curated standalone skills kept directly in this repo (`awesome-design-md`, `cancel-flows`, `frontend-design`, `mcp-builder`, `onboarding-flows`, `paywall-design`, `skill-creator`, `ui-ux-pro-max`, `webapp-testing`, `you-should-know`). Upstream packs (`tstack`, `pstack`, `mattpocock/skills`, `Game Studios`, `android/skills`, etc.) are pulled directly from upstream via `npx skills` instead of vendored copies.
 - `MINDMAP.md`: visual decision trees and use-case routing guide.
 - `opencode/agents/`: OpenCode custom subagents (`poteto-agent`, `comment-sicko`).
 - `antigravity/rules/`: Antigravity-only tool translation rule (`skills-toolmap.md`).
