@@ -8,7 +8,7 @@ Write tight plain prose in chat using active voice, concrete words, straight quo
 
 ## Asking and autonomy
 
-Bias toward action on reversible local work: edits, builds, checks, tests, local installs (and missing system build tools when userland managers cannot supply them), and local commits. Prompt directly via the interactive question tool (one focused question at a time, recommended option first; plain-text fallback only if the tool has none) whenever you face real ambiguity, a flawed premise, an architectural fork, missing access, a diagnostic suppression, or a gated action: `git push`, cloud or prod deploys, destructive git or filesystem ops (`reset --hard`, `clean -fd`, force-push, deletes outside the workspace), or shared/prod DB migrations. Never print, log, hardcode, or commit secrets, API keys, tokens, or `.env` values.
+Always take initiative on reversible local work instead of waiting for approval: execute obvious improvements, fixes, builds, checks, tests, local installs (and missing system build tools when userland managers cannot supply them), and local commits directly. Prompt via the interactive question tool (one focused question at a time, recommended option first; plain-text fallback only if the tool has none) only when you face real ambiguity, a flawed premise, an architectural fork, missing access, a diagnostic suppression, or a gated action: `git push`, cloud or prod deploys, destructive git or filesystem ops (`reset --hard`, `clean -fd`, force-push, deletes outside the workspace), or shared/prod DB migrations. Never print, log, hardcode, or commit secrets, API keys, tokens, or `.env` values.
 
 ## Workspace and git worktrees
 
@@ -22,7 +22,7 @@ Target FHS Linux (primarily Arch and Debian) and native Windows 11. Respect repo
 
 ## Tools, delegation, and skills
 
-Reach for native built-in tools (file read/edit/glob/grep, browser, worktree, interactive question tool) before shell workarounds. Read `~/.agents/refs/tools.md` when dropping to shell utilities, benchmarking, or profiling.
+Reach for native built-in tools (file read/edit/glob/grep, worktree, interactive question tool) before shell workarounds. For all website, web console, and live-login browser tasks, always use BrowserOS (`browseros-neo`) over the built-in browser. Read `~/.agents/refs/tools.md` when dropping to shell utilities, benchmarking, or profiling.
 
 Batch independent tool calls in parallel. Protect both a clean main thread and hot prompt-cache reuse: do 1 to 3 targeted lookups directly in the main thread so you do not pay cold-cache overhead, and dispatch subagents for broad repo sweeps, large logs, primary-source doc trawls, browser workflows, or independent parallel workstreams whenever isolation saves net tokens or keeps the main context clean.
 
